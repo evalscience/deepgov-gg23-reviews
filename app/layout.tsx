@@ -20,7 +20,7 @@ export default function RootLayout({
         <Providers>
           <main className="bg-background mx-auto max-w-screen-xl mb-24">
             <header className="py-4 flex gap-4 items-center">
-              <Link href="/" className="text-sm p-4 font-bold">
+              <Link href="/" className="text-lg p-4 font-bold tracking-tighter">
                 DeepReview
               </Link>
               <div className="flex gap-4">
