@@ -46,7 +46,7 @@ export function AgentReviewTabs({
     return <LoadingState />;
   }
   if (reviews?.length && !activeTab) {
-    setActiveTab(reviews[1].name);
+    setActiveTab(reviews[0].name || reviews[1].name);
   }
 
   if (error || !reviews?.length) {
@@ -95,7 +95,6 @@ export function AgentReviewTabs({
 function ReviewContent({ review }: { review: any }) {
   const { data: votes } = useVoteCount();
 
-  const imageSrc = `https://raw.githubusercontent.com/evalscience/deepgov-gg23/refs/heads/main/agents/${review.name}/visuals/profile.png`;
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center gap-6">
@@ -105,7 +104,7 @@ function ReviewContent({ review }: { review: any }) {
               {review.name.charAt(0).toUpperCase()}
             </AvatarFallback>
             <AvatarImage
-              src={imageSrc}
+              src={review.profileUrl}
               alt={review.name}
               width={100}
               height={100}

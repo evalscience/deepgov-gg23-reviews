@@ -5,7 +5,7 @@ export async function fetchReview(
   chainId: string,
   roundId: string,
   projectId: string
-): Promise<{ name: string; review: Review }[]> {
+): Promise<{ name: string; profileUrl: string; review: Review }[]> {
   const agents = await fetchModelSpecs();
   if (!roundId || !projectId || !chainId)
     throw new Error("Round ID, project ID, and chain ID are required");
@@ -14,6 +14,7 @@ export async function fetchReview(
     agents.reverse().map(async (agent) => {
       return {
         name: toTitleCase(agent.name),
+        profileUrl: agent.profileUrl,
         review: await fetch(`${reviewURL}/review-${agent.name}.json`)
           .then((r) => r.json() as Promise<Review>)
           .catch((e) => {
