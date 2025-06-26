@@ -7,16 +7,27 @@ export async function fetchReview(
   projectId: string
 ): Promise<{ name: string; review: Review }[]> {
   const agents = await fetchModelSpecs();
-
+  if (!roundId || !projectId || !chainId)
+    throw new Error("Round ID, project ID, and chain ID are required");
   const reviewURL = `https://raw.githubusercontent.com/evalscience/deepgov-gg23-advisors/refs/heads/main/applications/${chainId}/${roundId}/${projectId}`;
   return Promise.all(
-    agents.map(async (agent) => {
+    agents.reverse().map(async (agent) => {
       return {
-        name: agent.name,
-        review: await fetch(`${reviewURL}/review-${agent.name}.json`).then(
-          (r) => r.json() as Promise<Review>
-        ),
+        name: toTitleCase(agent.name),
+        review: await fetch(`${reviewURL}/review-${agent.name}.json`)
+          .then((r) => r.json() as Promise<Review>)
+          .catch((e) => {
+            console.error(e);
+            return null;
+          }),
       };
     })
   );
+}
+
+function toTitleCase(input: string): string {
+  return input
+    .split("-") // split on hyphens
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // title case
+    .join(" "); // join with space
 }

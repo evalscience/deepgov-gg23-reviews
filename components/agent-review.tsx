@@ -38,6 +38,7 @@ export function AgentReviewTabs({
     queryFn: () => fetchReview(chainId, roundId, projectId),
   });
 
+  console.log("review", reviews);
   const [activeTab, setActiveTab] = useState<string>("");
 
   // Set the first tab as active when data loads
@@ -45,7 +46,7 @@ export function AgentReviewTabs({
     return <LoadingState />;
   }
   if (reviews?.length && !activeTab) {
-    setActiveTab(reviews[0].name);
+    setActiveTab(reviews[1].name);
   }
 
   if (error || !reviews?.length) {
@@ -67,21 +68,25 @@ export function AgentReviewTabs({
         <div className="relative">
           {/* <div className="absolute bottom-0 w-full h-px bg-border" /> */}
           <TabsList>
-            {reviews.map((review) => (
-              <TabsTrigger key={review.name} value={review.name}>
-                <div className="flex flex-1 items-center gap-2">
-                  <span>{review.name}</span>
-                </div>
-              </TabsTrigger>
-            ))}
+            {reviews
+              .filter((r) => r.review)
+              .map((review) => (
+                <TabsTrigger key={review.name} value={review.name}>
+                  <div className="flex flex-1 items-center gap-2">
+                    <span>{review.name}</span>
+                  </div>
+                </TabsTrigger>
+              ))}
           </TabsList>
         </div>
 
-        {reviews.map((review) => (
-          <TabsContent key={review.name} value={review.name} className="pt-6">
-            <ReviewContent review={review} />
-          </TabsContent>
-        ))}
+        {reviews
+          .filter((r) => r.review)
+          .map((review) => (
+            <TabsContent key={review.name} value={review.name} className="pt-6">
+              <ReviewContent review={review} />
+            </TabsContent>
+          ))}
       </Tabs>
     </div>
   );
@@ -135,7 +140,8 @@ function ReviewContent({ review }: { review: any }) {
 
       <Alert>
         <AlertTitle>
-          Ethics Review: {review.review.flagged ? " 🚩 Flagged" : " ✅ Approved"}
+          Ethics Review:{" "}
+          {review.review.flagged ? " 🚩 Flagged" : " ✅ Approved"}
         </AlertTitle>
       </Alert>
 

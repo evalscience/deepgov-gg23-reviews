@@ -9,13 +9,15 @@ export async function fetchApplicationById({
   chainId: string;
   roundId: string;
 }) {
-  console.log({ id, chainId, roundId });
   const rounds = await fetchRounds();
   const url = `https://raw.githubusercontent.com/evalscience/deepgov-gg23-advisors/refs/heads/main/applications/${chainId}/${roundId}/${id}/application.json`;
-  console.log(url);
-  return await fetch(url)
+  return fetch(url)
     .then((res) => res.json())
-    .then(async (p) => mapProject(p, rounds));
+    .then(async (p) => mapProject(p, rounds))
+    .catch((e) => {
+      console.error(e);
+      return null;
+    });
 }
 
 export type Project = {
@@ -71,5 +73,8 @@ export async function fetchRounds() {
           chainId: round.chainId,
         }))
     )
-  );
+  ).catch((e) => {
+    console.error(e);
+    return [];
+  });
 }

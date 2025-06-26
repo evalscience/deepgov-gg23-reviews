@@ -10,10 +10,14 @@ export async function generateMetadata(
   { params, searchParams }: Props,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  const { projectId: id, chainId, roundId } = await params;
+  if (!isNaN(Number(chainId))) {
+    return {};
+  }
   const project = await fetchApplicationById({
-    id: params.projectId,
-    chainId: params.chainId,
-    roundId: params.roundId,
+    id,
+    chainId,
+    roundId,
   });
 
   if (!project) {

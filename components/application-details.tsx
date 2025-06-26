@@ -42,7 +42,10 @@ export function ApplicationDetails({
             <ProjectSocials {...application} />
           </div>
         </div>
-        <BackgroundImage className="h-64 w-full" src={application?.bannerImg} />
+        <BackgroundImage
+          className="h-64 w-full bg-gray-100"
+          src={application?.bannerImg}
+        />
       </CardHeader>
 
       <CardContent>
