@@ -58,7 +58,7 @@ export function mapProject(
 }
 
 const ipfsGateway = (hash?: string) =>
-  hash ? `https://d16c97c2np8a2o.cloudfront.net/ipfs/${hash}` : "";
+  hash ? `https://ipfs.io/ipfs/${hash}` : "";
 
 export async function fetchRounds() {
   const roundURL = `https://raw.githubusercontent.com/evalscience/deepgov-gg23-advisors/refs/heads/main/rounds`;
